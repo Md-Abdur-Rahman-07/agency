@@ -27,6 +27,15 @@
     var titleId = row.id + '-title';
     row.setAttribute('aria-labelledby', titleId);
 
+    // Title, label and summary sit above the row.
+    var head = node('header', 'saas-head');
+    if (text(item.label)) head.append(node('p', 'saas-label', item.label));
+    var title = node('h2', '', item.title); title.id = titleId;
+    head.append(title);
+    if (text(item.summary)) head.append(node('p', 'saas-summary', item.summary));
+
+    // Left: thumbnail and the product link.
+    var side = node('div', 'saas-side');
     var media = node('div', 'saas-thumb');
     var src = url(item.background && item.background.url);
     if (src) {
@@ -34,12 +43,14 @@
       img.src = src; img.alt = text(item.background.alt); img.loading = index ? 'lazy' : 'eager';
       media.append(img);
     }
-    var caption = node('div', 'saas-thumb-copy');
-    if (text(item.label)) caption.append(node('p', 'saas-label', item.label));
-    var title = node('h2', '', item.title); title.id = titleId;
-    caption.append(title);
-    if (text(item.summary)) caption.append(node('p', 'saas-summary', item.summary));
-    media.append(caption);
+    side.append(media);
+    var live = url(item.liveUrl);
+    if (live) {
+      var a = node('a', 'btn btn-burgundy saas-btn', (text(item.liveLabel) || (item.isDemo ? 'Sample live site' : 'Visit product')) + ' ↗');
+      a.href = live; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', a.textContent + ' ' + item.title);
+      side.append(a);
+    }
 
     var info = node('div', 'saas-info');
     info.tabIndex = 0;
@@ -67,19 +78,9 @@
       info.append(video);
       if (text(item.demoCaption)) info.append(node('p', 'saas-note', item.demoCaption));
     }
-    var actions = node('div', 'saas-actions');
-    var live = url(item.liveUrl);
-    if (live) {
-      var a = node('a', 'saas-link', (text(item.liveLabel) || (item.isDemo ? 'Sample live site' : 'Visit product')) + ' ↗');
-      a.href = live; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      actions.append(a);
-    }
-    var ask = node('a', 'saas-link', 'Request a demo'); ask.href = siteRoot + '#contact';
-    ask.setAttribute('aria-label', 'Request a demo of ' + item.title);
-    actions.append(ask);
-    info.append(actions);
-
-    row.append(media, info);
+    var body = node('div', 'saas-body');
+    body.append(side, info);
+    row.append(head, body);
     return row;
   }
 
