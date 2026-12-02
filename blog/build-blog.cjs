@@ -71,6 +71,6 @@ fs.writeFileSync(path.join(root,'blog-post.html'),shell('Article moved','OrbitWi
 for (const file of fs.readdirSync(__dirname)) if (file.endsWith('.html') && file !== 'blog-shell.html') fs.unlinkSync(path.join(__dirname,file));
 for (const post of posts) fs.writeFileSync(path.join(root,url(post)+'.html'),articlePage(post));
 const landing = require('../seo/pages.cjs');
-const main = ['','about','services','portfolio','portfolio/saas-products','portfolio/ui-ux-design','portfolio/website-development','portfolio/mobile-app-development','portfolio/cybersecurity','portfolio/website-maintenance','portfolio/cms-ecommerce','rd','blog',...landing.services.map(p=>'services/'+p.slug),...landing.markets.map(p=>'locations/'+p.slug)];
+const main = ['','about','services','portfolio','saas','portfolio/ui-ux-design','portfolio/website-development','portfolio/mobile-app-development','portfolio/cybersecurity','portfolio/website-maintenance','portfolio/cms-ecommerce','rd','blog',...landing.services.map(p=>'services/'+p.slug),...landing.markets.map(p=>'locations/'+p.slug)];
 fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+main.map(p=>`  <url><loc>${origin}/${p}</loc></url>`).join('\n')+'\n'+posts.map(p=>`  <url><loc>${origin}${esc(url(p))}</loc><lastmod>${esc(p.updated||p.date)}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 console.log('Built the blog listing, '+posts.length+' article pages and the sitemap.');

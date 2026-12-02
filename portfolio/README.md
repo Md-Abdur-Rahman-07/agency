@@ -6,7 +6,6 @@ Projects are sorted by `id` within each file. Put each project in one category o
 
 | Page | Data |
 | --- | --- |
-| `portfolio/saas-products.html` | `portfolio/data/saas-products.json` |
 | `portfolio/ui-ux-design.html` | `portfolio/data/ui-ux-design.json` |
 | `portfolio/website-development.html` | `portfolio/data/website-development.json` |
 | Revamp section on that page | `portfolio/data/website-revamp.json` |
@@ -65,3 +64,7 @@ The template section on the website development page reads `portfolio/data/websi
 
 For website screenshots, set `background.display` to `screenshot`. The card then shows the full image above the text, and the popup shows it too.
 - `liveLabel` optionally replaces the live link text, for example `View in Figma ↗`.
+
+## SaaS products
+
+The SaaS page (`saas.html`, address `/saas`) is separate from the portfolio. Edit its products in `saas/products.json`, using the same fields as portfolio projects.

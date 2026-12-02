@@ -154,7 +154,7 @@
   });
   dialog.addEventListener('close', function () { content.replaceChildren(); document.body.classList.remove('project-dialog-open'); });
   function loadProjects(target, source, prefix, message) {
-    fetch(siteRoot + 'portfolio/data/' + source + '.json').then(function (response) {
+    fetch(siteRoot + (source.includes('/') ? source : 'portfolio/data/' + source) + '.json').then(function (response) {
       if (!response.ok) throw new Error('Could not load projects'); return response.json();
     }).then(function (data) {
       if (!Array.isArray(data.projects)) throw new Error('Invalid project data');

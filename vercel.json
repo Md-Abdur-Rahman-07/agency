@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/portfolio/saas-products",
+      "destination": "/saas",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/saas-products.html",
+      "destination": "/saas",
+      "permanent": true
+    }
+  ]
 }

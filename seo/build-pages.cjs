@@ -69,7 +69,7 @@ for (const f of [...Object.keys(existing), 'blog/blog-shell.html']) {
     const sub = f.startsWith('portfolio/');
     const graph = f === 'index.html'
       ? [organization, { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'OrbitWick', publisher: { '@id': orgId } }]
-      : [{ '@type': f === 'about.html' ? 'AboutPage' : sub || f === 'portfolio.html' ? 'CollectionPage' : 'WebPage', name: title, description: desc, url: url(f), publisher: { '@id': orgId } }, crumbs([['Home', 'index.html'], ...(sub ? [['Portfolio', 'portfolio.html']] : []), [label, f]])];
+      : [{ '@type': f === 'about.html' ? 'AboutPage' : sub || f === 'portfolio.html' || f === 'saas.html' ? 'CollectionPage' : 'WebPage', name: title, description: desc, url: url(f), publisher: { '@id': orgId } }, crumbs([['Home', 'index.html'], ...(sub ? [['Portfolio', 'portfolio.html']] : []), [label, f]])];
     html = applySeo(html, seoBlock(f, title, desc, graph));
   }
   html = footer(html);
