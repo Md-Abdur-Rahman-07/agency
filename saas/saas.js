@@ -27,9 +27,8 @@
     var titleId = row.id + '-title';
     row.setAttribute('aria-labelledby', titleId);
 
-    // Title, label and summary sit above the row.
+    // Title and summary sit above the row.
     var head = node('header', 'saas-head');
-    if (text(item.label)) head.append(node('p', 'saas-label', item.label));
     var title = node('h2', '', item.title); title.id = titleId;
     head.append(title);
     if (text(item.summary)) head.append(node('p', 'saas-summary', item.summary));
@@ -81,6 +80,14 @@
     var body = node('div', 'saas-body');
     body.append(side, info);
     row.append(head, body);
+    // Fade the top or bottom edge only while there is more text in that direction.
+    function edges() {
+      info.classList.toggle('fade-top', info.scrollTop > 2);
+      info.classList.toggle('fade-bottom', info.scrollTop + info.clientHeight < info.scrollHeight - 2);
+    }
+    info.addEventListener('scroll', edges, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(edges).observe(info);
+    requestAnimationFrame(edges);
     return row;
   }
 
